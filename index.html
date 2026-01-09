@@ -2,410 +2,220 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>祝可的创意空间</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    
+    <title>祝可 | 数字世界的梦想家</title>
+    
     <style>
         /* 基础样式 */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
             margin: 0;
             line-height: 1.6;
             color: #333;
             background-color: #f4f7f6;
-            overflow-x: hidden; /* 防止粒子溢出造成横向滚动条 */
+            overflow-x: hidden;
         }
 
-        /* 粒子背景容器 */
+        /* 粒子背景 */
         #particles-js {
-            position: absolute;
+            position: fixed; /* 改为 fixed，防止滚动时背景消失 */
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #2a0050 0%, #4f007a 100%); /* 深色渐变背景 */
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: 50% 50%;
-            z-index: 1; /* 确保粒子在内容下方 */
+            background: linear-gradient(135deg, #2a0050 0%, #4f007a 100%);
+            z-index: 1;
         }
 
-        /* 头部介绍 (覆盖在粒子上方) */
+        /* 头部优化 */
         header {
-            position: relative; /* 相对定位，确保在粒子上方 */
-            z-index: 2; /* 高于粒子 */
-            height: 500px; /* 增加高度 */
+            position: relative;
+            z-index: 2;
+            min-height: 80vh; /* 手机端至少占据80%屏幕高度 */
             color: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
-            box-sizing: border-box; /* 包含内边距 */
+            padding: 40px 20px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
         }
 
         header h1 {
-            font-size: 3.8rem; /* 更大的标题 */
-            margin-bottom: 0.8rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* 标题阴影 */
+            font-size: 2.2rem; /* 针对手机缩小字号 */
+            margin: 10px 0;
         }
 
         header p {
-            font-size: 1.5rem; /* 更大的副标题 */
-            opacity: 0.9;
-            margin-top: 0;
-            max-width: 600px;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 300px;
         }
-
-        /* 导航栏 */
+        
+        /* 导航栏 - 微信内建议放在顶部或底部 */
         nav {
-            background: rgba(44, 62, 80, 0.8); /* 半透明背景 */
-            color: white;
-            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); /* 磨砂玻璃效果 */
+            padding: 15px 0;
             text-align: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            transition: color 0.3s ease;
+            margin: 0 10px;
+            font-size: 0.9rem;
         }
 
-        nav a:hover {
-            color: #a5b4fc;
-        }
-
-        /* 主体内容布局 */
+        /* 主体内容 */
         .container {
-            max-width: 900px; /* 稍微宽一点 */
-            margin: 2rem auto;
-            padding: 0 20px;
-            position: relative; /* 确保内容在粒子上方 */
+            width: 90%;
+            max-width: 600px;
+            margin: -50px auto 2rem; /* 向上偏移产生重叠感 */
+            position: relative;
             z-index: 2;
         }
 
         section {
             background: white;
-            padding: 2.5rem; /* 增加内边距 */
-            margin-bottom: 2rem;
-            border-radius: 12px; /* 更圆的边角 */
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1); /* 更明显的阴影 */
-            transition: transform 0.3s ease; /* 悬停效果 */
-        }
-
-        section:hover {
-            transform: translateY(-5px);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
 
         h2 {
             color: #764ba2;
-            border-left: 5px solid #764ba2;
-            padding-left: 15px;
-            margin-top: 0;
-            font-size: 2.2rem; /* 标题字号 */
-        }
-
-        /* 头像/图片 */
-        .profile-pic {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            border: 5px solid rgba(255,255,255,0.8);
-            box-shadow: 0 0 15px rgba(0,0,0,0.2);
-        }
-
-        /* 技能标签 */
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px; /* 增加间距 */
-            margin-top: 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
         }
 
         .skill-tag {
-            background: #e0e7ff;
-            color: #4338ca;
-            padding: 8px 18px; /* 调整内边距 */
-            border-radius: 25px; /* 更圆的标签 */
-            font-size: 1rem;
-            font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: inline-block;
+            background: #f0ebf8;
+            color: #764ba2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 4px;
         }
 
-        /* 项目卡片 */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 1.5rem;
-        }
-
+        /* 作品集竖排优化 */
         .project-card {
             background: #f9f9f9;
-            border-radius: 10px;
+            border-radius: 12px;
+            margin-bottom: 20px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-
         .project-card img {
             width: 100%;
-            height: 180px;
+            height: 150px;
             object-fit: cover;
         }
+        .project-content { padding: 15px; }
 
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
-            color: #2c3e50;
-            margin-top: 0;
-            font-size: 1.4rem;
-        }
-
-        .project-content p {
-            font-size: 0.95rem;
-            color: #555;
-        }
-
-        /* 联系方式 */
         footer {
             text-align: center;
-            padding: 2.5rem;
-            background: #2c3e50;
-            color: white;
+            padding: 40px 20px;
+            color: #ccc;
+            background: #1a1a1a;
             position: relative;
             z-index: 2;
-        }
-
-        .contact-links a {
-            color: #a5b4fc;
-            margin: 0 15px;
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: color 0.3s ease;
-        }
-        .contact-links a:hover {
-            color: #fff;
         }
     </style>
 </head>
 <body>
 
+<div style="display:none;">
+    <img src="https://picsum.photos/id/1025/300/300" alt="祝可的封面">
+</div>
+
 <div id="particles-js"></div>
 
-<header>
-    <img src="https://picsum.photos/id/1025/200/200" alt="祝可的头像" class="profile-pic">
-    <h1>祝可 | 数字世界的梦想家</h1>
-    <p>专注于前端开发与交互设计，将创意转化为令人惊叹的用户体验。</p>
-</header>
-
 <nav>
-    <a href="#about">关于我</a>
+    <a href="#about">关于</a>
     <a href="#skills">技能</a>
-    <a href="#portfolio">作品集</a>
-    <a href="#contact">联系我</a>
+    <a href="#portfolio">作品</a>
+    <a href="#contact">联系</a>
 </nav>
+
+<header>
+    <img src="https://picsum.photos/id/1025/200/200" alt="祝可" class="profile-pic">
+    <h1>祝可</h1>
+    <p>专注于前端开发与交互设计<br>用代码构建有温度的数字世界</p>
+</header>
 
 <div class="container">
     <section id="about">
         <h2>关于我</h2>
-        <p>
-            我叫祝可，一名充满激情的前端工程师，也是一位对艺术和美学有深入追求的交互设计师。我热衷于用代码构建富有生命力的数字产品，相信好的设计能够连接人与技术，带来无限可能。
-        </p>
-        <p>
-            从像素的微调到复杂的系统架构，我享受每一个创造过程。我的目标是打造既美观又实用的解决方案，让用户在与产品的每一次互动中都能感到愉悦。
-        </p>
+        <p>你好！我是祝可。我喜欢在微信环境和移动端探索创新的交互方式。我相信一个好的个人主页，就像一张递给世界的动态名片。</p>
     </section>
 
     <section id="skills">
-        <h2>我的技能树</h2>
+        <h2>我的技能</h2>
         <div class="skills">
-            <span class="skill-tag">JavaScript (React/Vue)</span>
-            <span class="skill-tag">HTML5 / CSS3 (Sass/Less)</span>
-            <span class="skill-tag">UI/UX Design (Figma/Sketch)</span>
-            <span class="skill-tag">Node.js (Express)</span>
-            <span class="skill-tag">Git / GitHub</span>
-            <span class="skill-tag">响应式设计</span>
-            <span class="skill-tag">动效设计</span>
-            <span class="skill-tag">Web Animations API</span>
+            <span class="skill-tag">Vue/React</span>
+            <span class="skill-tag">小程序开发</span>
+            <span class="skill-tag">UI设计</span>
+            <span class="skill-tag">响应式网页</span>
         </div>
     </section>
 
     <section id="portfolio">
-        <h2>精选作品集</h2>
-        <div class="project-grid">
-            <div class="project-card">
-                <img src="https://picsum.photos/id/237/400/250" alt="项目A">
-                <div class="project-content">
-                    <h3>智能家居控制面板</h3>
-                    <p>设计并开发了一款直观的智能家居控制界面，实现了多设备联动和数据可视化。</p>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="https://picsum.photos/id/238/400/250" alt="项目B">
-                <div class="project-content">
-                    <h3>创意摄影社区平台</h3>
-                    <p>构建了一个供摄影师分享作品、交流经验的响应式社区网站，注重用户体验。</p>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="https://picsum.photos/id/239/400/250" alt="项目C">
-                <div class="project-content">
-                    <h3>企业级数据管理系统</h3>
-                    <p>参与开发了一套高效的企业内部数据管理系统，优化了数据录入与查询流程。</p>
-                </div>
+        <h2>近期项目</h2>
+        <div class="project-card">
+            <img src="https://picsum.photos/id/237/400/250" alt="项目">
+            <div class="project-content">
+                <h3>移动端交互实验</h3>
+                <p>探索手势操作在移动网页中的极致体验。</p>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <h2>与我联系</h2>
-        <p>
-            如果您对我的作品感兴趣，或有任何合作意向，欢迎随时与我联系。期待与您共同创造更多精彩！
-        </p>
-        <p>
-            Email: <a href="mailto:zhuke.dev@example.com">zhuke.dev@example.com</a> <br>
-            LinkedIn: <a href="#">linkedin.com/in/zhuke</a>
-        </p>
+    <section id="contact" style="margin-bottom: 100px;">
+        <h2>联系我</h2>
+        <p>微信 / 电话：请在此填入</p>
+        <p>Email: zhuke@example.com</p>
     </section>
 </div>
 
 <footer>
-    <p>© 2026 祝可 | Zhuke. Digital Creator.</p>
-    <div class="contact-links">
-        <a href="#">GitHub</a> |
-        <a href="#">Dribbble</a> |
-        <a href="#">Codepen</a>
-    </div>
+    <p>© 2026 祝可 | Powered by GitHub</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 <script>
-    /* particles.js 配置 */
+    // 简化的粒子配置，更适合手机性能
     particlesJS("particles-js", {
         "particles": {
-            "number": {
-                "value": 80,
-                "density": {
-                    "enable": true,
-                    "value_area": 800
-                }
-            },
-            "color": {
-                "value": "#ffffff" /* 粒子颜色 */
-            },
-            "shape": {
-                "type": "circle", /* 粒子形状 */
-                "stroke": {
-                    "width": 0,
-                    "color": "#000000"
-                },
-                "polygon": {
-                    "nb_sides": 5
-                },
-                "image": {
-                    "src": "img/github.svg",
-                    "width": 100,
-                    "height": 100
-                }
-            },
-            "opacity": {
-                "value": 0.5,
-                "random": false,
-                "anim": {
-                    "enable": false,
-                    "speed": 1,
-                    "opacity_min": 0.1,
-                    "sync": false
-                }
-            },
-            "size": {
-                "value": 3, /* 粒子大小 */
-                "random": true,
-                "anim": {
-                    "enable": false,
-                    "speed": 40,
-                    "size_min": 0.1,
-                    "sync": false
-                }
-            },
-            "line_linked": {
-                "enable": true,
-                "distance": 150, /* 粒子连接线距离 */
-                "color": "#ffffff",
-                "opacity": 0.4,
-                "width": 1
-            },
-            "move": {
-                "enable": true,
-                "speed": 3, /* 粒子移动速度 */
-                "direction": "none",
-                "random": false,
-                "straight": false,
-                "out_mode": "out",
-                "bounce": false,
-                "attract": {
-                    "enable": false,
-                    "rotateX": 600,
-                    "rotateY": 1200
-                }
-            }
+            "number": { "value": 40, "density": { "enable": true, "value_area": 800 } },
+            "color": { "value": "#ffffff" },
+            "shape": { "type": "circle" },
+            "opacity": { "value": 0.3 },
+            "size": { "value": 2, "random": true },
+            "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.2, "width": 1 },
+            "move": { "enable": true, "speed": 2, "direction": "none", "out_mode": "out" }
         },
         "interactivity": {
-            "detect_on": "canvas",
-            "events": {
-                "onhover": {
-                    "enable": true,
-                    "mode": "grab" /* 鼠标悬停模式 (抓取/推开/泡泡) */
-                },
-                "onclick": {
-                    "enable": true,
-                    "mode": "push" /* 鼠标点击模式 (推出/移除/泡泡/震动) */
-                },
-                "resize": true
-            },
-            "modes": {
-                "grab": {
-                    "distance": 140,
-                    "line_linked": {
-                        "opacity": 1
-                    }
-                },
-                "bubble": {
-                    "distance": 400,
-                    "size": 40,
-                    "duration": 2,
-                    "opacity": 8,
-                    "speed": 3
-                },
-                "repulse": {
-                    "distance": 200,
-                    "duration": 0.4
-                },
-                "push": {
-                    "particles_nb": 4
-                },
-                "remove": {
-                    "particles_nb": 2
-                }
-            }
+            "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } }
         },
         "retina_detect": true
     });
 </script>
-
 </body>
 </html>
